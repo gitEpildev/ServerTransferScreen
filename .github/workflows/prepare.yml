@@ -1,0 +1,29 @@
+name: Prepare release
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: npm ci --prefix .github/release --ignore-scripts --no-audit --no-fund
+      - name: Synchronise the newest dated changelog version
+        run: |
+          python3 .github/release/prepare.py sync-version
+          python3 .github/release/prepare.py prepare
+          git diff --binary > release-bundle/version-update.patch
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: prepared-release-${{ github.run_id }}
+          path: |
+            release-bundle/notes.md
+            release-bundle/version-update.patch
+          if-no-files-found: error
+      - name: Record the review step
+        run: echo 'Apply the prepared patch to your release branch, commit it and let the pull request checks pass before merging. This workflow does not publish or modify main.' >> "$GITHUB_STEP_SUMMARY"

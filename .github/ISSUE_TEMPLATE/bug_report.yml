@@ -1,0 +1,26 @@
+name: Bug report
+description: Report a reproducible problem with transfer presentation.
+title: "[Bug]: "
+body:
+  - type: markdown
+    attributes:
+      value: "For security concerns, follow SECURITY.md. Remove credentials, private addresses and identifying player information from logs."
+  - type: textarea
+    id: versions
+    attributes:
+      label: Versions and topology
+      description: "ServerTransferScreen, backend, Minecraft, Java, Velocity and client versions. State standalone, single-proxy or multi-proxy."
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: "Include the command or portal, source and destination, expected text and actual result."
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Relevant configuration and logs
+      description: "Paste short redacted excerpts. Include any competing title plugin or resource pack when relevant."

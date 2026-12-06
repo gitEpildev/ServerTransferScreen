@@ -1,0 +1,18 @@
+name: Feature request
+description: Propose an improvement for server owners or players.
+title: "[Feature]: "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem should this solve?
+      description: "Describe the player or administrator workflow and your network topology."
+    validations:
+      required: true
+  - type: textarea
+    id: behaviour
+    attributes:
+      label: Proposed behaviour
+      description: "Explain the result, alternatives and whether existing YAML can already achieve part of it."
+    validations:
+      required: true

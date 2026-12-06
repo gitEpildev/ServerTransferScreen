@@ -1,0 +1,14 @@
+schema-version: 1
+# IDs must match the server names in velocity.toml (or Bukkit world names).
+# Unknown IDs display literally. Values support MiniMessage formatting.
+names:
+  lobby: 'Lobby'
+  survival: 'Survival'
+  unknown: 'the network'
+# First matching route wins. * matches any sequence, including an empty one.
+# Omitted phase fields inherit the active language. enabled: false hides this route.
+routes:
+  - from: '*'
+    to: 'lobby*'
+    enabled: true
+    phases: {}

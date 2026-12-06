@@ -1,0 +1,15 @@
+name: ServerTransferScreen
+version: '1.0.0'
+main: gitepildev.uk.epildevconnect.transferscreen.bukkit.BukkitTransferScreen
+api-version: '1.21'
+author: GitEpildev
+description: Configurable transfer and arrival presentation
+commands:
+  bservertransferscreen:
+    description: Configure and preview backend transfer presentation
+    aliases: [btransferscreen, btscreen, bstscreen]
+    permission: transferscreen.admin
+permissions:
+  transferscreen.admin:
+    description: Reload and preview ServerTransferScreen
+    default: op

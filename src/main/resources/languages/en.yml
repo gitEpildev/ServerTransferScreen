@@ -1,0 +1,44 @@
+# English (UK). Editable MiniMessage values; keep keys and placeholders intact.
+schema-version: 1
+brand: '<gradient:#9D4EDD:#4361EE><bold>Your Network</bold></gradient>'
+phases:
+  sending:
+    title: '<brand>'
+    subtitle: '<grey>Sending you to <aqua><to_server></aqua>...</grey>'
+    action-bar: ''
+    chat: ''
+    fade-in-ms: 0
+    stay-ms: 15000
+    fade-out-ms: 150
+  arrived:
+    title: '<brand>'
+    subtitle: '<grey>Welcome to <aqua><to_server></aqua></grey>'
+    action-bar: ''
+    chat: ''
+    fade-in-ms: 0
+    stay-ms: 2500
+    fade-out-ms: 500
+  failed:
+    title: '<red>Unable to connect</red>'
+    subtitle: '<grey>Could not reach <aqua><to_server></aqua>.</grey>'
+    action-bar: ''
+    chat: ''
+    fade-in-ms: 0
+    stay-ms: 3500
+    fade-out-ms: 500
+  timeout:
+    title: '<yellow>Transfer not confirmed</yellow>'
+    subtitle: '<grey>Check your connection and try again.</grey>'
+    action-bar: ''
+    chat: ''
+    fade-in-ms: 0
+    stay-ms: 3500
+    fade-out-ms: 500
+admin:
+  help: '<aqua>/<command> reload</aqua><grey> | </grey><aqua>/<command> preview [sending|arrived|failed|timeout] [from] [to]</aqua>'
+  denied: '<red>You do not have permission to use this command.</red>'
+  player-only: '<yellow>Run previews as a player.</yellow>'
+  reloaded: '<green>ServerTransferScreen configuration reloaded.</green>'
+  reload-failed: '<red>Configuration was not changed. Check the server log for details.</red>'
+  invalid-preview: '<yellow>Choose sending, arrived, failed or timeout, followed by two server IDs.</yellow>'
+  unavailable: '<red>ServerTransferScreen is unavailable. Check the server log.</red>'

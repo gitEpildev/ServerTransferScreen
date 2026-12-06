@@ -1,0 +1,37 @@
+name: Repository validation
+on:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  validate:
+    name: Source, documentation and release policy
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: npm ci --prefix .github/release --ignore-scripts --no-audit --no-fund
+      - name: Validate workflow syntax and shell steps
+        run: |
+          curl --fail --silent --show-error --location https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz -o "$RUNNER_TEMP/actionlint.tar.gz"
+          echo "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8  $RUNNER_TEMP/actionlint.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/actionlint.tar.gz" -C "$RUNNER_TEMP" actionlint
+          "$RUNNER_TEMP/actionlint" -color
+      - name: Check the changelog and every release version
+        env:
+          CHANGE_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: python3 .github/release/prepare.py check
+      - name: Exercise release failures, retries and version updates
+        run: python3 -m unittest discover -v -s .github/release
+      - name: Source hygiene and command documentation
+        run: python3 .github/release/policy.py repository
+      - name: Validate documentation links and headings
+        run: node .github/release/check-doc-links.mjs
+      - name: Validate the pull request title
+        if: github.event_name == 'pull_request'
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: python3 .github/release/policy.py title

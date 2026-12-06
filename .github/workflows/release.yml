@@ -1,0 +1,83 @@
+name: Verified release
+on:
+  workflow_run:
+    workflows: ['Build and compatibility']
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: transferscreen-publication
+  cancel-in-progress: false
+jobs:
+  select:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.event == 'push' && github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      sha: ${{ steps.run.outputs.sha }}
+      run_id: ${{ steps.run.outputs.run_id }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: main
+          persist-credentials: false
+      - id: run
+        name: Select the successful current main build
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CODEQL_ENABLED: ${{ vars.CODEQL_ENABLED }}
+        run: python3 .github/release/select_run.py
+  publish:
+    needs: select
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ needs.select.outputs.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - run: npm ci --prefix .github/release --ignore-scripts --no-audit --no-fund
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: verified-build
+          path: release-bundle
+          run-id: ${{ needs.select.outputs.run_id }}
+          github-token: ${{ github.token }}
+      - name: Validate the release candidate and existing version
+        id: candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: python3 .github/release/candidate.py
+      - name: Check optional Modrinth publication before creating a GitHub release
+        if: steps.candidate.outputs.publish == 'true' && vars.MODRINTH_ENABLED == 'true'
+        env:
+          VERSION: ${{ steps.candidate.outputs.version }}
+          CHANNEL: ${{ steps.candidate.outputs.channel }}
+          GH_TOKEN: ${{ github.token }}
+          MODRINTH_PROJECT_ID: ${{ vars.MODRINTH_PROJECT_ID }}
+          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+        run: python3 .github/release/publish.py preflight
+      - name: Stage, download, verify and publish the tested files
+        if: steps.candidate.outputs.publish == 'true'
+        env:
+          VERSION: ${{ steps.candidate.outputs.version }}
+          CHANNEL: ${{ steps.candidate.outputs.channel }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: python3 .github/release/publish.py github
+      - name: Publish the two optional Modrinth versions
+        if: steps.candidate.outputs.publish == 'true' && vars.MODRINTH_ENABLED == 'true'
+        env:
+          VERSION: ${{ steps.candidate.outputs.version }}
+          CHANNEL: ${{ steps.candidate.outputs.channel }}
+          MODRINTH_PROJECT_ID: ${{ vars.MODRINTH_PROJECT_ID }}
+          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+        run: python3 .github/release/publish.py modrinth

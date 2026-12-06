@@ -1,0 +1,15 @@
+'area: backend':
+  - changed-files:
+      - any-glob-to-any-file: 'src/main/java/**/bukkit/**'
+'area: proxy':
+  - changed-files:
+      - any-glob-to-any-file: 'src/main/java/**/velocity/**'
+'area: configuration':
+  - changed-files:
+      - any-glob-to-any-file: ['src/main/resources/**', 'src/main/java/**/common/**']
+'documentation':
+  - changed-files:
+      - any-glob-to-any-file: ['*.md', 'docs/**']
+'ci':
+  - changed-files:
+      - any-glob-to-any-file: ['.github/**', 'pom.xml', 'src/test/**']

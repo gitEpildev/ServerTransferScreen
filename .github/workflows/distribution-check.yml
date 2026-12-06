@@ -1,0 +1,23 @@
+name: Downloaded distribution checks
+on:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  verify:
+    name: Packaged plugin verification
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: npm ci --prefix .github/release --ignore-scripts --no-audit --no-fund
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: verified-build
+          path: release-bundle
+      - name: Verify downloaded names, checksums, source commit and plugin metadata
+        run: |
+          version=$(python3 .github/release/prepare.py version)
+          python3 .github/release/prepare.py verify-bundle release-bundle "$version"

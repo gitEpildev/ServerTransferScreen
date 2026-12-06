@@ -1,0 +1,44 @@
+# ServerTransferScreen. Editable MiniMessage values; keep keys and placeholders intact.
+schema-version: 1
+brand: '<gradient:#9D4EDD:#4361EE><bold>Jouw netwerk</bold></gradient>'
+phases:
+  sending:
+    title: '<brand>'
+    subtitle: '<grey>Je wordt naar <aqua><to_server></aqua> gestuurd...</grey>'
+    action-bar: ''
+    chat: ''
+    fade-in-ms: 0
+    stay-ms: 15000
+    fade-out-ms: 150
+  arrived:
+    title: '<brand>'
+    subtitle: '<grey>Welkom bij <aqua><to_server></aqua></grey>'
+    action-bar: ''
+    chat: ''
+    fade-in-ms: 0
+    stay-ms: 2500
+    fade-out-ms: 500
+  failed:
+    title: '<red>Verbinding maken niet mogelijk</red>'
+    subtitle: '<grey>Kan <aqua><to_server></aqua> niet bereiken.</grey>'
+    action-bar: ''
+    chat: ''
+    fade-in-ms: 0
+    stay-ms: 3500
+    fade-out-ms: 500
+  timeout:
+    title: '<yellow>Overdracht niet bevestigd</yellow>'
+    subtitle: '<grey>Controleer je verbinding en probeer het opnieuw.</grey>'
+    action-bar: ''
+    chat: ''
+    fade-in-ms: 0
+    stay-ms: 3500
+    fade-out-ms: 500
+admin:
+  help: '<aqua>/<command> reload</aqua><grey> | </grey><aqua>/<command> preview [sending|arrived|failed|timeout] [from] [to]</aqua>'
+  denied: '<red>Je hebt geen toestemming om dit commando te gebruiken.</red>'
+  player-only: '<yellow>Voer voorbeelden uit als speler.</yellow>'
+  reloaded: '<green>De configuratie van ServerTransferScreen is opnieuw geladen.</green>'
+  reload-failed: '<red>De configuratie is niet gewijzigd. Bekijk het serverlogboek voor meer informatie.</red>'
+  invalid-preview: '<yellow>Kies sending, arrived, failed of timeout, gevolgd door twee server-ID’s.</yellow>'
+  unavailable: '<red>ServerTransferScreen is niet beschikbaar. Bekijk het serverlogboek.</red>'

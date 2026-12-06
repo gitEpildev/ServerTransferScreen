@@ -1,0 +1,23 @@
+# ServerTransferScreen 1.0.0. Reload with /servertransferscreen reload (proxy)
+# or /bservertransferscreen reload (backend). Existing files are never overwritten.
+schema-version: 1
+# custom uses messages.yml. Or select en, nl, de, es, zh or pl from languages/.
+# This is an installation-wide language, not automatic client-language detection.
+language: custom
+enabled: true
+initial-join: false
+# Gives the sending title time to render before Velocity changes servers.
+# This uses an asynchronous continuation, not a blocking sleep.
+before-transfer-ms: 300
+transfer-timeout-ms: 15000
+# Prefer the Bukkit companion after arrival, otherwise render from Velocity.
+backend-bridge: true
+arrival-fallback-ms: 750
+# proxy: Velocity owns network messages; no duplicate backend join titles.
+# standalone: Bukkit owns join messages; the network bridge is disabled.
+bukkit-mode: proxy
+world-changes: true
+
+# Local world transfers, including Multiverse, work in either mode.
+# Avoid displaying destination spawn placement as a second transfer.
+world-join-grace-ms: 1500

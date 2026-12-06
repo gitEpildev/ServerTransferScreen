@@ -1,0 +1,44 @@
+# ServerTransferScreen. Editable MiniMessage values; keep keys and placeholders intact.
+schema-version: 1
+brand: '<gradient:#9D4EDD:#4361EE><bold>你的服务器网络</bold></gradient>'
+phases:
+  sending:
+    title: '<brand>'
+    subtitle: '<grey>正在将你传送至 <aqua><to_server></aqua>...</grey>'
+    action-bar: ''
+    chat: ''
+    fade-in-ms: 0
+    stay-ms: 15000
+    fade-out-ms: 150
+  arrived:
+    title: '<brand>'
+    subtitle: '<grey>欢迎来到 <aqua><to_server></aqua></grey>'
+    action-bar: ''
+    chat: ''
+    fade-in-ms: 0
+    stay-ms: 2500
+    fade-out-ms: 500
+  failed:
+    title: '<red>无法连接</red>'
+    subtitle: '<grey>无法连接至 <aqua><to_server></aqua>。</grey>'
+    action-bar: ''
+    chat: ''
+    fade-in-ms: 0
+    stay-ms: 3500
+    fade-out-ms: 500
+  timeout:
+    title: '<yellow>传送尚未确认</yellow>'
+    subtitle: '<grey>请检查网络连接，然后重试。</grey>'
+    action-bar: ''
+    chat: ''
+    fade-in-ms: 0
+    stay-ms: 3500
+    fade-out-ms: 500
+admin:
+  help: '<aqua>/<command> reload</aqua><grey> | </grey><aqua>/<command> preview [sending|arrived|failed|timeout] [from] [to]</aqua>'
+  denied: '<red>你没有权限使用此命令。</red>'
+  player-only: '<yellow>请以玩家身份运行预览。</yellow>'
+  reloaded: '<green>ServerTransferScreen 配置已重新加载。</green>'
+  reload-failed: '<red>配置未更改。请查看服务器日志以了解详情。</red>'
+  invalid-preview: '<yellow>请选择 sending、arrived、failed 或 timeout，后面跟两个服务器 ID。</yellow>'
+  unavailable: '<red>ServerTransferScreen 不可用。请查看服务器日志。</red>'

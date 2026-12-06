@@ -1,0 +1,44 @@
+# ServerTransferScreen. Editable MiniMessage values; keep keys and placeholders intact.
+schema-version: 1
+brand: '<gradient:#9D4EDD:#4361EE><bold>Tu red</bold></gradient>'
+phases:
+  sending:
+    title: '<brand>'
+    subtitle: '<grey>Enviándote a <aqua><to_server></aqua>...</grey>'
+    action-bar: ''
+    chat: ''
+    fade-in-ms: 0
+    stay-ms: 15000
+    fade-out-ms: 150
+  arrived:
+    title: '<brand>'
+    subtitle: '<grey>Te damos la bienvenida a <aqua><to_server></aqua></grey>'
+    action-bar: ''
+    chat: ''
+    fade-in-ms: 0
+    stay-ms: 2500
+    fade-out-ms: 500
+  failed:
+    title: '<red>No se puede conectar</red>'
+    subtitle: '<grey>No se ha podido conectar con <aqua><to_server></aqua>.</grey>'
+    action-bar: ''
+    chat: ''
+    fade-in-ms: 0
+    stay-ms: 3500
+    fade-out-ms: 500
+  timeout:
+    title: '<yellow>Transferencia sin confirmar</yellow>'
+    subtitle: '<grey>Comprueba tu conexión e inténtalo de nuevo.</grey>'
+    action-bar: ''
+    chat: ''
+    fade-in-ms: 0
+    stay-ms: 3500
+    fade-out-ms: 500
+admin:
+  help: '<aqua>/<command> reload</aqua><grey> | </grey><aqua>/<command> preview [sending|arrived|failed|timeout] [from] [to]</aqua>'
+  denied: '<red>No tienes permiso para usar este comando.</red>'
+  player-only: '<yellow>Ejecuta las vistas previas como jugador.</yellow>'
+  reloaded: '<green>Se ha recargado la configuración de ServerTransferScreen.</green>'
+  reload-failed: '<red>La configuración no se ha cambiado. Consulta el registro del servidor para obtener más información.</red>'
+  invalid-preview: '<yellow>Elige sending, arrived, failed o timeout, seguido de dos identificadores de servidor.</yellow>'
+  unavailable: '<red>ServerTransferScreen no está disponible. Consulta el registro del servidor.</red>'

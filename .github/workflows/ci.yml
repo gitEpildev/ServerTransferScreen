@@ -1,0 +1,149 @@
+name: Build and compatibility
+on:
+  push:
+    branches: ['**']
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+  workflow_dispatch:
+  workflow_call:
+permissions:
+  contents: read
+concurrency:
+  group: transferscreen-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  validate:
+    uses: ./.github/workflows/validate.yml
+  build:
+    name: Build and tests (Java ${{ matrix.java }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      matrix:
+        java: ['21', '25']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+          cache: maven
+      - run: npm ci --prefix .github/release --ignore-scripts --no-audit --no-fund
+      - run: mvn -B -ntp clean verify
+      - name: Verify JUnit results and record coverage
+        run: python3 .github/release/policy.py reports
+      - name: Prepare the tested release bundle
+        if: matrix.java == '21'
+        run: python3 .github/release/prepare.py bundle
+      - name: Validate platform separation and operator access
+        run: python3 src/test/runtime/verify_artifacts.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: matrix.java == '21'
+        with:
+          name: verified-build
+          path: release-bundle/*
+          if-no-files-found: error
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: junit-java-${{ matrix.java }}
+          path: |
+            target/surefire-reports/
+            target/site/jacoco/
+          if-no-files-found: error
+  inventory:
+    name: Supported Paper and Velocity versions
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.matrix.outputs.value }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - id: matrix
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          pins = json.loads(Path('src/test/runtime/compatibility.json').read_text())
+          jobs = [{'platform': p, 'game': v, 'java': pin['java']} for p in ['paper','velocity'] for v,pin in pins[p].items()]
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+              out.write('value=' + json.dumps({'include': jobs}) + '\n')
+          PY
+  runtime:
+    name: ${{ matrix.platform }} ${{ matrix.game }} (Java ${{ matrix.java }})
+    needs: [build, inventory]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix: ${{ fromJSON(needs.inventory.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: verified-build
+          path: target
+      - name: Boot the exact supported server build
+        env:
+          PLATFORM: ${{ matrix.platform }}
+          GAME: ${{ matrix.game }}
+        run: python3 src/test/runtime/runtime.py smoke --platform "$PLATFORM" --game "$GAME" --directory target/server-test
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: runtime-${{ matrix.platform }}-${{ matrix.game }}
+          path: target/server-test/acceptance.log
+  network:
+    name: Multi-proxy, Multiverse and languages
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: verified-build
+          path: target
+      - run: npm ci --prefix src/test/runtime --ignore-scripts --no-audit --no-fund
+      - name: Two proxies, shared backends, Multiverse and admin controls
+        run: python3 src/test/runtime/runtime.py network --directory target/network-test
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: network-evidence
+          path: target/network-test/**/acceptance.log
+  platforms:
+    needs: build
+    uses: ./.github/workflows/backend-platforms.yml
+  distribution:
+    needs: build
+    uses: ./.github/workflows/distribution-check.yml
+  readiness:
+    name: Release readiness
+    if: always()
+    needs: [validate, build, inventory, runtime, network, platforms, distribution]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Require every check to succeed
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: python3 .github/release/policy.py gate
