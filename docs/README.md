@@ -12,6 +12,6 @@ Operator and contributor guides for **ServerTransferScreen 1.0.0**. For a first 
 | Replace an installed build or roll it back | [Updates and recovery](migration.md) |
 | Check platform support or reproduce a test | [Compatibility and verification](verification.md) |
 | Understand the proxy and backend hand-off | [Transfer lifecycle](architecture.md) |
-| Contribute or prepare a release | [Contribution guide](../CONTRIBUTING.md) · [Release process](releases.md) · [Modrinth listing](modrinth.md) |
+| Contribute or prepare a release | [Contribution guide](../CONTRIBUTING.md) · [Release process](releases.md) · [Modrinth description](../README.md) |
 
 [Project overview](../README.md) · [Changelog](../CHANGELOG.md) · [Security reporting](../SECURITY.md) · [Licence](../LICENSE)

@@ -4,7 +4,7 @@ Show players where they are going when they switch servers or worlds. On a journ
 
 **ServerTransferScreen 1.0.0** · Velocity · Paper · Spigot · CraftBukkit
 
-[File locations](#installation-and-file-locations) · [Routes](#routes-and-worlds) · [Commands](#commands-and-aliases) · [Permissions](#permissions) · [All guides](docs/README.md)
+[File locations](#installation-and-file-locations) · [Routes](#routes-and-worlds) · [Commands](#commands-and-aliases) · [Permissions](#permissions) · [All guides](https://github.com/gitEpildev/ServerTransferScreen/blob/main/docs/README.md)
 
 ## Choose your setup
 
@@ -77,7 +77,7 @@ Use the internal ID in the rule and put the player-facing label under `names`. M
 
 Each phase has a title, subtitle, action bar, chat line and fade timings. Set your brand once and reuse `<brand>`, `<player>`, `<from_server>` and `<to_server>` in MiniMessage text. Leave a channel empty to silence it. Minecraft can cover the departure title while loading, so use the arrival message for information players need to read.
 
-Initial joins are silent by default. Set `initial-join: true` to add a greeting. English (UK), Dutch, German, Spanish, Simplified Chinese and Polish are included in both JARs. Keep `language: custom` for your own wording or select a translation on each installation. [All settings](docs/configuration.md) · [Languages and fallback](docs/languages.md) · [More route examples](docs/routes.md)
+Initial joins are silent by default. Set `initial-join: true` to add a greeting. English (UK), Dutch, German, Spanish, Simplified Chinese and Polish are included in both JARs. Keep `language: custom` for your own wording or select a translation on each installation. [All settings](https://github.com/gitEpildev/ServerTransferScreen/blob/main/docs/configuration.md) · [Languages and fallback](https://github.com/gitEpildev/ServerTransferScreen/blob/main/docs/languages.md) · [More route examples](https://github.com/gitEpildev/ServerTransferScreen/blob/main/docs/routes.md)
 
 ## Commands and aliases
 
@@ -132,11 +132,11 @@ The first command runs on Velocity. The second runs on the backend. Normal playe
 
 ## Compatibility
 
-The backend supports Minecraft **1.21 through 1.21.11** and **26.1 through 26.3**. Backend fixtures use Java 21 for 1.21.x and Java 25 for 26.x. Proxy fixtures cover Velocity 3.3, 3.5 and 4.3.1. The verification guide lists the exact builds and distinguishes server startup checks from headless player tests. [Compatibility matrix](docs/verification.md)
+The backend supports Minecraft **1.21 through 1.21.11** and **26.1 through 26.3**. Backend fixtures use Java 21 for 1.21.x and Java 25 for 26.x. Proxy fixtures cover Velocity 3.3, 3.5 and 4.3.1. The verification guide lists the exact builds and distinguishes server startup checks from headless player tests. [Compatibility matrix](https://github.com/gitEpildev/ServerTransferScreen/blob/main/docs/verification.md)
 
 ## Build and verify
 
-Run `mvn -B -ntp clean verify` from the repository root. Java 21 produces the release builds. The same test suite also runs on Java 25. The two installable JARs appear in `target/`, prefixed with `B-` and `V-`. Published builds and checksums belong on the [releases page](https://github.com/gitEpildev/ServerTransferScreen/releases). For a new installation, follow the [first-run guide](docs/setup.md). For an existing one, follow the [update and rollback guide](docs/migration.md).
+Run `mvn -B -ntp clean verify` from the repository root. Java 21 produces the release builds. The same test suite also runs on Java 25. The two installable JARs appear in `target/`, prefixed with `B-` and `V-`. Published builds and checksums belong on the [releases page](https://github.com/gitEpildev/ServerTransferScreen/releases). For a new installation, follow the [first-run guide](https://github.com/gitEpildev/ServerTransferScreen/blob/main/docs/setup.md). For an existing one, follow the [update and rollback guide](https://github.com/gitEpildev/ServerTransferScreen/blob/main/docs/migration.md).
 
 ## Author, support and licence
 
@@ -144,4 +144,4 @@ Developed by **Epildev (GitEpildev)** at **Epildevconnect Ltd**, company number 
 
 For help, include your platform, Java version, transfer route and a short log excerpt. [Support Discord](https://discord.gg/E8kpxdGbxn) · [Email](mailto:enquiries@epildevconnect.uk) · [Report an issue](https://github.com/gitEpildev/ServerTransferScreen/issues)
 
-The project uses the **MIT License with Additional Terms**. Read the full terms for attribution and redistribution. [Licence](LICENSE) · [Attribution](NOTICE.md) · [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Security reporting](SECURITY.md)
+The project uses the **MIT License with Additional Terms**. Read the full terms for attribution and redistribution. [Licence](https://github.com/gitEpildev/ServerTransferScreen/blob/main/LICENSE) · [Attribution](https://github.com/gitEpildev/ServerTransferScreen/blob/main/NOTICE.md) · [Contributing](https://github.com/gitEpildev/ServerTransferScreen/blob/main/CONTRIBUTING.md) · [Code of conduct](https://github.com/gitEpildev/ServerTransferScreen/blob/main/CODE_OF_CONDUCT.md) · [Security reporting](https://github.com/gitEpildev/ServerTransferScreen/blob/main/SECURITY.md)

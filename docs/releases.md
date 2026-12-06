@@ -56,4 +56,4 @@ The upstream repository keeps `main` as its only branch. Submit changes from a f
 
 Set `CODEQL_ENABLED=true` when code scanning is available. Publication then requires a successful scan for the exact main commit.
 
-To enable Modrinth publication, set the repository variables `MODRINTH_PROJECT_ID` and `MODRINTH_ENABLED=true`, and store `MODRINTH_TOKEN` as an Actions secret. The publisher verifies the project and versions before publication and uploads one entry for each platform. Use the [project listing](modrinth.md) for the description.
+To enable Modrinth publication, set the repository variables `MODRINTH_PROJECT_ID` and `MODRINTH_ENABLED=true`, and store `MODRINTH_TOKEN` as an Actions secret. The publisher verifies the project and versions before publication and uploads one entry for each platform. Copy the [project README](../README.md) into the Modrinth description field.
