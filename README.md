@@ -6,7 +6,7 @@ ServerTransferScreen shows a player **where they are going and when they have ar
 
 [Player experience](#what-players-see) · [File locations](#installation-and-file-locations) · [Routes](#routes-and-worlds) · [Commands](#commands-and-aliases) · [Permissions](#permissions) · [Wiki](https://github.com/gitEpildev/ServerTransferScreen/blob/main/WIKI.md)
 
-## What players see
+## 🎮・What players see
 
 Suppose a player chooses **Lobby** while playing on **Survival**. With the default English profile, your network name appears as the title and the line underneath tells them what is happening.
 
@@ -29,7 +29,7 @@ First joins are quiet by default. Enable `initial-join` to welcome a player as t
 
 A lobby return might deserve a gold title, while a routine portal crossing might only need a line above the hotbar. Each route can override just the fields you want and inherit the rest. For an action-bar-only arrival, set its `title` and `subtitle` to empty strings and put your message in `action-bar`. With the default empty `chat` field, the trip adds nothing to chat history. Minecraft draws its own loading screen and controls. A client's loading screen can briefly cover a departure title, so the arrival phase is the best place for instructions players need to read.
 
-## Choose your setup
+## 🧭・Choose your setup
 
 | Your network | What to install |
 | --- | --- |
@@ -41,7 +41,7 @@ On a proxy network, Velocity resolves the route and the destination companion ca
 
 Players use their normal Minecraft client. The plugin uses native text components and local YAML files. It requires no client mod, resource pack, database or Redis service.
 
-## Installation and file locations
+## 📦・Installation and file locations
 
 Paths below start at the folder where you launch that proxy or game server. The capital letters in the two data folder names matter on Linux.
 
@@ -61,7 +61,7 @@ Start the instance once to generate the files. Look for **VSTS** on a proxy or *
 
 For example, edit `plugins/servertransferscreen/servers.yml` on **each proxy** to rename a network destination. Edit `plugins/ServerTransferScreen/servers.yml` on the **backend hosting the worlds** to rename a local world. Reload each instance you edited.
 
-## Routes and worlds
+## 🌍・Routes and worlds
 
 A route can give a return to the lobby its own greeting while other journeys inherit the network defaults. Here is a complete `servers.yml` for the proxy.
 
@@ -104,7 +104,7 @@ Each phase has a title, subtitle, action bar, chat line and fade timings. Set yo
 
 English (UK), Dutch, German, Spanish, Simplified Chinese and Polish are included in both JARs. Keep `language: custom` for your own wording or select a translation on each installation. [All settings](https://github.com/gitEpildev/ServerTransferScreen/blob/main/docs/configuration.md) · [Languages and fallback](https://github.com/gitEpildev/ServerTransferScreen/blob/main/docs/languages.md) · [More route examples](https://github.com/gitEpildev/ServerTransferScreen/blob/main/docs/routes.md)
 
-## Commands and aliases
+## 💻・Commands and aliases
 
 Run the proxy command to preview a network route. Run the backend command to preview a world change. Each command reads the configuration of the instance that handles it.
 
@@ -136,7 +136,7 @@ Choose `sending` for departure, `arrived` for a confirmed arrival, `failed` for 
 /bstscreen preview arrived world build_world
 ```
 
-## Permissions
+## 🔐・Permissions
 
 ServerTransferScreen defines one permission, **`transferscreen.admin`**. It covers help, reload and preview.
 
@@ -155,15 +155,15 @@ ServerTransferScreen defines one permission, **`transferscreen.admin`**. It cove
 
 The first command runs on Velocity. The second runs on the backend. Normal players do not need either grant.
 
-## Compatibility
+## 🧩・Compatibility
 
 The backend supports Minecraft **1.21 through 1.21.11** and **26.1 through 26.3**. Backend fixtures use Java 21 for 1.21.x and Java 25 for 26.x. Proxy fixtures cover Velocity 3.3, 3.5 and 4.3.1. The verification guide lists the exact builds and distinguishes server startup checks from headless player tests. [Compatibility matrix](https://github.com/gitEpildev/ServerTransferScreen/blob/main/docs/verification.md)
 
-## Build and verify
+## 🔧・Build and verify
 
 Run `mvn -B -ntp clean verify` from the repository root. Java 21 produces the release builds. The same test suite also runs on Java 25. The two installable JARs appear in `target/`, prefixed with `B-` and `V-`. Published builds and checksums belong on the [releases page](https://github.com/gitEpildev/ServerTransferScreen/releases). For a new installation, follow the [first-run guide](https://github.com/gitEpildev/ServerTransferScreen/blob/main/docs/setup.md). For an existing one, follow the [update and rollback guide](https://github.com/gitEpildev/ServerTransferScreen/blob/main/docs/migration.md).
 
-## Author, support and licence
+## 💬・Author, support and licence
 
 Developed by **Epildev (GitEpildev)** at **Epildevconnect Ltd**, company number 17247566. [GitHub](https://github.com/GitEpildev) · [Developer website](https://developer.epildevconnect.uk/) · [Company record](https://find-and-update.company-information.service.gov.uk/company/17247566)
 
