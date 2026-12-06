@@ -1,10 +1,33 @@
 # 🌐 ServerTransferScreen
 
-Show players where they are going when they switch servers or worlds. On a journey from Survival to Lobby, the default subtitle reads **“Sending you to Lobby...”** before departure and **“Welcome to Lobby”** after the connection succeeds. You choose the names, wording, colours and timings.
+ServerTransferScreen shows a player **where they are going and when they have arrived**. They can click Lobby in a server selector, step through a portal or use a world command as usual. Your existing plugins handle the travel. ServerTransferScreen reads the source and destination from that journey and displays your wording in the game.
 
 **ServerTransferScreen 1.0.0** · Velocity · Paper · Spigot · CraftBukkit
 
-[File locations](#installation-and-file-locations) · [Routes](#routes-and-worlds) · [Commands](#commands-and-aliases) · [Permissions](#permissions) · [All guides](https://github.com/gitEpildev/ServerTransferScreen/blob/main/docs/README.md)
+[Player experience](#what-players-see) · [File locations](#installation-and-file-locations) · [Routes](#routes-and-worlds) · [Commands](#commands-and-aliases) · [Permissions](#permissions) · [All guides](https://github.com/gitEpildev/ServerTransferScreen/blob/main/docs/README.md)
+
+## What players see
+
+Suppose a player chooses **Lobby** while playing on **Survival**. With the default English profile, your network name appears as the title and the line underneath tells them what is happening.
+
+| Transfer phase | When it appears | Default player-facing text |
+| --- | --- | --- |
+| Departure (`sending`) | Velocity allows the switch. For a player already on the network, it waits 300 ms by default to give the subtitle time to appear. | **Sending you to Lobby...** |
+| Arrival (`arrived`) | The player connects to the destination. The welcome uses the server they actually joined, including a different destination selected by routing. | **Welcome to Lobby** |
+| Connection failure (`failed`) | The target kicks the player during an active connection attempt. The failure message can include the server's reason using `<reason>`. | **Unable to connect** / Could not reach Lobby. |
+| Unconfirmed transfer (`timeout`) | After 15 seconds by default, the proxy still has no confirmation. A slow connection that succeeds later can still show its arrival. | **Transfer not confirmed** / Check your connection and try again. |
+
+The first two rows describe a successful trip. If the player travels back, Survival becomes the destination and the default welcome becomes **“Welcome to Survival”**. You can give just the return route its own wording, such as **“Welcome back to base!”**. Your proxy and moderation plugins continue to decide access, redirects and kick reasons.
+
+### Portals, local worlds and first joins
+
+On a single backend, the Bukkit build can announce a portal or teleport from `world` into a Multiverse world such as `build_world`. Give that world the label **Build World** and the default arrival becomes **“Welcome to Build World”**. A teleport between two coordinates in the same world stays quiet. Local world travel proceeds immediately, so its departure title can be brief.
+
+First joins are quiet by default. Enable `initial-join` to welcome a player as they join the network or a standalone server. The backend also gives spawn placement a short grace period (1.5 seconds by default), so an immediate world change at login does not produce another welcome.
+
+### Give different journeys different displays
+
+A lobby return might deserve a gold title, while a routine portal crossing might only need a line above the hotbar. Each route can override just the fields you want and inherit the rest. For an action-bar-only arrival, set its `title` and `subtitle` to empty strings and put your message in `action-bar`. With the default empty `chat` field, the trip adds nothing to chat history. Minecraft draws its own loading screen and controls. A client's loading screen can briefly cover a departure title, so the arrival phase is the best place for instructions players need to read.
 
 ## Choose your setup
 
@@ -14,7 +37,9 @@ Show players where they are going when they switch servers or worlds. On a journ
 | One Velocity proxy | Install the Velocity build for network transfers. Add the Bukkit companion to backends where you want destination-side arrival or local world messages. |
 | Several Velocity proxies | Install the Velocity build on each entry proxy. Use matching proxy profiles to give players the same messages whichever proxy they join. |
 
-Your existing portals, server selector or teleport plugin start the journey. ServerTransferScreen shows departure, confirmed arrival, connection failure and timeout messages. If the destination companion is unavailable, Velocity can deliver the arrival itself. Players use their normal client and resource pack.
+On a proxy network, Velocity resolves the route and the destination companion can display the welcome when the player joins. If the companion is unavailable, Velocity can display the arrival itself after the fallback delay (750 ms by default). Each proxy manages its own connected players. Reconnecting through another proxy starts a fresh session, keeping an old arrival from appearing during the new trip.
+
+Players use their normal Minecraft client. The plugin uses native text components and local YAML files. It requires no client mod, resource pack, database or Redis service.
 
 ## Installation and file locations
 
@@ -75,9 +100,9 @@ Use the internal ID in the rule and put the player-facing label under `names`. M
 
 ### Appearance and languages
 
-Each phase has a title, subtitle, action bar, chat line and fade timings. Set your brand once and reuse `<brand>`, `<player>`, `<from_server>` and `<to_server>` in MiniMessage text. Leave a channel empty to silence it. Minecraft can cover the departure title while loading, so use the arrival message for information players need to read.
+Each phase has a title, subtitle, action bar, chat line and fade timings. Set your brand once and reuse `<brand>`, `<player>`, `<from_server>` and `<to_server>` in MiniMessage text. Leave a channel empty to silence it.
 
-Initial joins are silent by default. Set `initial-join: true` to add a greeting. English (UK), Dutch, German, Spanish, Simplified Chinese and Polish are included in both JARs. Keep `language: custom` for your own wording or select a translation on each installation. [All settings](https://github.com/gitEpildev/ServerTransferScreen/blob/main/docs/configuration.md) · [Languages and fallback](https://github.com/gitEpildev/ServerTransferScreen/blob/main/docs/languages.md) · [More route examples](https://github.com/gitEpildev/ServerTransferScreen/blob/main/docs/routes.md)
+English (UK), Dutch, German, Spanish, Simplified Chinese and Polish are included in both JARs. Keep `language: custom` for your own wording or select a translation on each installation. [All settings](https://github.com/gitEpildev/ServerTransferScreen/blob/main/docs/configuration.md) · [Languages and fallback](https://github.com/gitEpildev/ServerTransferScreen/blob/main/docs/languages.md) · [More route examples](https://github.com/gitEpildev/ServerTransferScreen/blob/main/docs/routes.md)
 
 ## Commands and aliases
 
