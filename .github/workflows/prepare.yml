@@ -26,4 +26,4 @@ jobs:
             release-bundle/version-update.patch
           if-no-files-found: error
       - name: Record the review step
-        run: echo 'Apply the prepared patch to your release branch, commit it and let the pull request checks pass before merging. This workflow does not publish or modify main.' >> "$GITHUB_STEP_SUMMARY"
+        run: echo 'Apply the prepared patch to your working copy, commit it and let the pull request checks pass before merging. This workflow does not publish or modify main.' >> "$GITHUB_STEP_SUMMARY"

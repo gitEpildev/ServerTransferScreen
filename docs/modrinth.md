@@ -30,6 +30,26 @@ Each phase has its own **title, subtitle, action bar, chat line and timings**. F
 
 The proxy can display the arrival itself when a backend companion is unavailable. Your existing teleport software handles routing and player discovery. Configuration lives in YAML, and the companion uses Minecraft's plugin messaging channel. There is no database, Redis service, client mod or resource pack to install for ServerTransferScreen.
 
+## Installation and file locations
+
+Paths below start at the folder where you launch that proxy or game server. The capital letters in the two data folder names matter on Linux.
+
+| Instance | Install this JAR | Edit files under |
+| --- | --- | --- |
+| Each Velocity proxy | `plugins/V-ServerTransferScreen-1.0.0.jar` | `plugins/servertransferscreen/` |
+| Each participating Paper, Spigot or CraftBukkit backend | `plugins/B-ServerTransferScreen-1.0.0.jar` | `plugins/ServerTransferScreen/` |
+
+Start the instance once to generate the files. Look for **VSTS** on a proxy or **BSTS** on a backend, followed by the green startup completion line. On a multi-proxy network, restart one proxy at a time.
+
+| File inside the data folder | What to put there |
+| --- | --- |
+| `config.yml` | The language, timing, initial-join setting and backend mode. Use `proxy` behind Velocity and `standalone` on an independent server. |
+| `servers.yml` | The mapping from server or world IDs to display names, followed by any route-specific overrides. |
+| `messages.yml` | Your brand, titles, subtitles, action bars, chat and administrator replies when `language: custom` is selected. |
+| `languages/<code>.yml` | An editable translation when you select a language code. The bundled codes are `en`, `nl`, `de`, `es`, `zh` and `pl`. |
+
+For example, edit `plugins/servertransferscreen/servers.yml` on **each proxy** to rename a network destination. Edit `plugins/ServerTransferScreen/servers.yml` on the **backend hosting the worlds** to rename a local world. Reload each instance you edited.
+
 ## 🎨 Make a route your own
 
 Give your servers names that make sense to players. You might use `survival-eu` and `lobby-eu` internally, but want players to see **Survival EU** and **Lobby EU**. This complete `servers.yml` gives that return journey a gold welcome and keeps the departure wording from the active language.
@@ -57,48 +77,78 @@ routes:
 >
 > Welcome back to Lobby EU!
 
-Change the IDs to match `velocity.toml`, or use the actual world names for travel inside a backend. The first matching route wins, so put a named journey above a wildcard such as `lobby-*`. Set a route's `enabled` value to `false` to make that journey silent.
+### Which location ID should I use?
+
+| Journey | IDs for `from` and `to` | Where the labels belong |
+| --- | --- | --- |
+| Survival EU to Lobby EU | Registered server names from the `[servers]` section of `velocity.toml`, such as `survival-eu` and `lobby-eu` | Each entry proxy's `servers.yml` |
+| Lobby EU back to Survival EU | The same two IDs in reverse order | A separate return rule on each proxy if you want different wording |
+| Overworld to a Multiverse build world | Actual Bukkit world names, such as `world` and `build_world` | The local backend's `servers.yml`, with `world-changes: true` |
+
+Use the internal ID in the rule and put the player-facing label under `names`. Matching is case-sensitive. An ID without a label displays as written. Specific rules go above wildcards because the first match wins. You can silence a matching route with `enabled: false`.
 
 Use MiniMessage for colours, gradients and emphasis. You can reuse `<brand>`, greet `<player>`, display friendly labels with `<from_server>` and `<to_server>`, or include the original IDs with `<from_id>` and `<to_id>`. The `<reason>` placeholder carries a failure detail when one is available. Leave an output empty to turn off that channel. [Route examples](https://github.com/gitEpildev/ServerTransferScreen/blob/main/docs/routes.md)
 
-## 🌍 Languages and configuration
+## 🌍 Languages and timing
 
 **English (UK), Dutch, German, Spanish, Simplified Chinese and Polish** are included in both downloads. Select a language per installation, edit a bundled translation or add your own. Missing translation entries fall back to the bundled translation and English. Friendly destination names and route-specific overrides stay under your control.
 
-| File | What to change |
-| --- | --- |
-| `config.yml` | Language, backend mode, initial joins, world changes and transfer timing. |
-| `messages.yml` | Brand, all four phases and administrator responses when using the default `language: custom`. |
-| `languages/*.yml` | The selected translation. For example, `language: de` uses `languages/de.yml`. |
-| `servers.yml` | Friendly names, route order and destination-specific messages. |
-
 With the default timings, Velocity allows **300 ms** before a switch, waits **750 ms** for the backend arrival renderer and expires an unconfirmed attempt after **15 seconds**. Initial joins are silent by default. A reload validates the edited profile before applying it. If it fails, the previous working settings stay active. [Settings and limits](https://github.com/gitEpildev/ServerTransferScreen/blob/main/docs/configuration.md) · [Translation guide](https://github.com/gitEpildev/ServerTransferScreen/blob/main/docs/languages.md)
 
-## 📦 Downloads and first run
+## First run
 
-| Download for 1.0.0 | Where it belongs |
-| --- | --- |
-| `V-ServerTransferScreen-1.0.0.jar` | The `plugins/` directory on each Velocity proxy. |
-| `B-ServerTransferScreen-1.0.0.jar` | The `plugins/` directory on each Paper, Spigot or CraftBukkit server that needs the backend features. |
+After choosing the correct JAR, start the instance, edit its profile and reload. Preview an arrival before trying your usual portal or server selector. For an existing installation, back up the JAR and complete configuration folder before replacing it. [Update guide](https://github.com/gitEpildev/ServerTransferScreen/blob/main/docs/migration.md)
 
-1. Choose the matching download and restart that instance. On a multi-proxy network, restart one proxy at a time.
-2. Look for the **VSTS** proxy banner or **BSTS** backend banner and its green startup completion line. The console reports the mode and features loaded on that instance.
-3. Edit the generated files in `plugins/servertransferscreen/` on Velocity or `plugins/ServerTransferScreen/` on a backend. Keep `bukkit-mode: proxy` behind Velocity. Select `standalone` for an independent backend.
-4. Reload, preview the route as an administrator, then use your regular server selector or portal to try the journey. When updating an existing installation, back up the JAR and complete configuration folder first. [Update and recovery guide](https://github.com/gitEpildev/ServerTransferScreen/blob/main/docs/migration.md)
+## Commands and aliases
 
-## 🎛 Commands and permissions
+Run the proxy command to preview a network route. Run the backend command to preview a world change. Each command reads the configuration of the instance that handles it.
 
-| Use | Velocity | Bukkit-compatible backend |
+| Platform | Command | Other names for the same command |
 | --- | --- | --- |
-| Show help | `/servertransferscreen` | `/bservertransferscreen` |
-| Reload settings | `/servertransferscreen reload` | `/bservertransferscreen reload` |
-| Preview the example arrival | `/servertransferscreen preview arrived survival-eu lobby-eu` | `/bservertransferscreen preview arrived survival-eu lobby-eu` |
+| Velocity | `/servertransferscreen` | `/stscreen`, `/vservertransferscreen`, `/transferscreen`, `/vtransferscreen`, `/tscreen` |
+| Paper, Spigot and CraftBukkit | `/bservertransferscreen` | `/bstscreen`, `/btransferscreen`, `/btscreen` |
 
-A preview shows the result to the player running the command without moving them. Substitute `sending`, `arrived`, `failed` or `timeout` to check each phase. Reload also works from the appropriate console.
+| Arguments after the command | What happens | Who can run it |
+| --- | --- | --- |
+| No arguments | Show the command help. | Administrator or console |
+| `reload` | Validate and apply this instance's settings, routes and active language. A rejected reload keeps the previous settings active. | Administrator or console |
+| `preview <phase> <from> <to>` | Display one phase to the sender without moving them. Both location IDs are required. | Administrator in game |
 
-Managers need **`transferscreen.admin`**. Bukkit grants it to operators by default. On Velocity, grant it to your administrator group through the proxy permission provider. Ordinary players see transfer messages automatically.
+Choose `sending` for departure, `arrived` for a confirmed arrival, `failed` for a failed connection or `timeout` for an unconfirmed transfer. The short aliases accept the same arguments.
 
-**Short commands:** use `/stscreen` on Velocity or `/bstscreen` on a backend. Both accept the same arguments as their full commands. [All aliases](https://github.com/gitEpildev/ServerTransferScreen/blob/main/docs/commands.md) · [Permission reference](https://github.com/gitEpildev/ServerTransferScreen/blob/main/docs/permissions.md)
+**Preview the example journey on Velocity**
+
+```text
+/stscreen reload
+/stscreen preview sending survival-eu lobby-eu
+/stscreen preview arrived survival-eu lobby-eu
+```
+
+**Preview a local world on the backend**
+
+```text
+/bstscreen reload
+/bstscreen preview arrived world build_world
+```
+
+## Permissions
+
+ServerTransferScreen defines one permission, **`transferscreen.admin`**. It covers help, reload and preview.
+
+| Who | Access |
+| --- | --- |
+| Ordinary player | Sees the configured messages during travel automatically. No player permission is required. |
+| Backend operator | Has administrator command access by default. A permissions provider can delegate the same node to a non-operator. |
+| Velocity administrator | Needs the node through the proxy's permissions provider. Being an operator on a backend does not grant it on Velocity. |
+
+**Using LuckPerms?** If your existing administrator group is named `admin`, choose the command for the platform you manage. On a shared permissions store, a global grant may already cover both. Use your own group name and any server contexts your network normally applies. [LuckPerms command reference](https://luckperms.net/wiki/Command-Usage)
+
+```text
+/lpv group admin permission set transferscreen.admin true
+/lp group admin permission set transferscreen.admin true
+```
+
+The first command runs on Velocity. The second runs on the backend. Normal players do not need either grant.
 
 ## 🧪 Compatibility
 

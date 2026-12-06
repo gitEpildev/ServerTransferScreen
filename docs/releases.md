@@ -6,7 +6,7 @@ ServerTransferScreen keeps one release version for its Bukkit and Velocity distr
 
 1. Add a concrete entry headed `## [X.Y.Z] - YYYY-MM-DD` to `CHANGELOG.md`. Keep existing history. Use `-alpha.N` or `-beta.N` for a prerelease.
 2. Run the commands below. Version synchronisation updates the Maven project, both plugin descriptors, startup messages, default configuration header and current download references. It preserves dependency versions, comments and historical guides.
-3. Review and commit the changes on the active version branch. For the first release this is `v1.0.0`. Open a pull request with a conventional title, such as `feat: Add destination aliases for 1.1.0`.
+3. Review the changes and submit a pull request targeting `main`. Use a conventional title, such as `feat: Add destination aliases for 1.1.0`.
 4. Merge only after **Release readiness** and the pull request checks pass for the current revision.
 5. The merged main commit runs the full checks again. **Verified release** then publishes its tested files automatically if that version is new.
 
@@ -19,7 +19,7 @@ mvn -B -ntp clean verify
 python3 .github/release/prepare.py bundle
 ```
 
-The **Prepare release** Actions workflow provides the same version patch and validated notes as downloadable artefacts. It exports a patch for review with read-only repository permissions. Apply its patch to the release branch and review it before merging.
+The **Prepare release** Actions workflow provides the same version patch and validated notes as downloadable artefacts. It exports a patch for review with read-only repository permissions. Apply the patch to your working copy and review it before merging.
 
 ## Required checks
 
@@ -50,9 +50,7 @@ To retry publication after a temporary service failure, dispatch **Verified rele
 
 ## Branches and tags
 
-The upstream branches are `main` and the active version branch, currently `v1.0.0`. Maintainers update the version branch and open its pull request into `main`. External contributors work in a fork. Review dependency updates on the active version branch. Keep automatic deletion of merged branches off so the version branch survives a merge.
-
-The release tag also uses `v1.0.0`. For scripts, use `refs/heads/v1.0.0` for the working branch and `refs/tags/v1.0.0` for the published snapshot. The publisher creates the tag only after the required checks succeed.
+The upstream repository keeps `main` as its only branch. Submit changes from a fork when a separate review branch is needed. Released versions use tags such as `v1.0.0`. The publisher creates the version tag only after the required checks succeed.
 
 ## Optional integrations
 

@@ -22,7 +22,7 @@ Use short `//` comments in Java and JavaScript. Avoid block comments and Javadoc
 
 ## Making a change
 
-1. Work on the current version branch for maintainer changes (`v1.0.0` for this release). For an external contribution, create a branch in your fork and target the upstream version branch. Describe the observable change.
+1. Target `main`. For an external contribution, create a focused branch in your fork and describe the observable change in a pull request.
 2. Preserve existing YAML values and schema compatibility. Validate new settings before applying them.
 3. Keep management commands administrator-only. Exercise an ordinary player and an authorised administrator.
 4. Keep Bukkit work on the server thread and use Velocity's asynchronous event and scheduling APIs. Never block the proxy event loop.
