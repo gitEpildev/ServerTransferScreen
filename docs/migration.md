@@ -1,6 +1,6 @@
 # Updating ServerTransferScreen 1.0.0
 
-[Wiki home](README.md)
+[Wiki home](../WIKI.md)
 
 ## Preserve an existing installation
 

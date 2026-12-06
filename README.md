@@ -4,7 +4,7 @@ ServerTransferScreen shows a player **where they are going and when they have ar
 
 **ServerTransferScreen 1.0.0** · Velocity · Paper · Spigot · CraftBukkit
 
-[Player experience](#what-players-see) · [File locations](#installation-and-file-locations) · [Routes](#routes-and-worlds) · [Commands](#commands-and-aliases) · [Permissions](#permissions) · [All guides](https://github.com/gitEpildev/ServerTransferScreen/blob/main/docs/README.md)
+[Player experience](#what-players-see) · [File locations](#installation-and-file-locations) · [Routes](#routes-and-worlds) · [Commands](#commands-and-aliases) · [Permissions](#permissions) · [Wiki](https://github.com/gitEpildev/ServerTransferScreen/blob/main/WIKI.md)
 
 ## What players see
 

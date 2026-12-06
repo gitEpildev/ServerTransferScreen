@@ -14,4 +14,4 @@ Operator and contributor guides for **ServerTransferScreen 1.0.0**. For a first 
 | Understand the proxy and backend hand-off | [Transfer lifecycle](architecture.md) |
 | Contribute or prepare a release | [Contribution guide](../CONTRIBUTING.md) · [Release process](releases.md) · [Modrinth description](../README.md) |
 
-[Project overview](../README.md) · [Changelog](../CHANGELOG.md) · [Security reporting](../SECURITY.md) · [Licence](../LICENSE)
+[Wiki home](../WIKI.md) · [Project overview](../README.md) · [Changelog](../CHANGELOG.md) · [Security reporting](../SECURITY.md) · [Licence](../LICENSE)

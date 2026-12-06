@@ -1,6 +1,6 @@
 # 🌍 Languages
 
-[Wiki home](README.md)
+[Wiki home](../WIKI.md)
 
 Both JARs include these editable language profiles.
 

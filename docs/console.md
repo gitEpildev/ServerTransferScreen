@@ -1,6 +1,6 @@
 # 🖥️ Console startup
 
-[Wiki home](README.md)
+[Wiki home](../WIKI.md)
 
 Look for **BSTS** in the backend console and **VSTS** on Velocity. The four-colour banner appears once at startup. On a backend the header includes the plugin version, platform, Minecraft version, author and developer website. The proxy shows the plugin version, platform and author.
 
